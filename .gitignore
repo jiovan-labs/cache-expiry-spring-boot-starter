@@ -36,6 +36,9 @@ tmp/
 *~.nib
 */thumbs.db
 
+# CodeBuddy
+.codebuddy
+
 # Eclipse
 bin/
 out/
