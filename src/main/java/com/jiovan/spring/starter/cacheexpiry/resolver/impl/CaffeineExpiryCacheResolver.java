@@ -37,7 +37,7 @@ import org.springframework.util.Assert;
 import org.springframework.util.ClassUtils;
 import org.springframework.util.CollectionUtils;
 import com.github.benmanes.caffeine.cache.Caffeine;
-import com.jiovan.plexus.spring.toolkit.util.CacheUtilsWraps;
+import com.jiovan.plexus.spring.toolkit.util.CacheResolveWraps;
 import com.jiovan.plexus.spring.toolkit.util.ReflectionUtilsWraps;
 import com.jiovan.spring.starter.cacheexpiry.resolver.ExpiryCacheResolver;
 import com.jiovan.spring.starter.cacheexpiry.util.CacheExpiryDetectionUtils;
@@ -76,11 +76,11 @@ public class CaffeineExpiryCacheResolver extends SimpleCacheResolver implements 
     @SneakyThrows
     @SuppressWarnings({"unchecked", "NullableProblems"})
     public Collection<? extends Cache> resolveCaches(@Nonnull CacheOperationInvocationContext<?> context) {
-        CacheResolver cacheResolver = CacheUtilsWraps.getCacheResolver(beanFactory, context);
+        CacheResolver cacheResolver = CacheResolveWraps.getCacheResolver(beanFactory, context);
         if (cacheResolver != null && !ClassUtils.isAssignableValue(getClass(), cacheResolver)) {
             return cacheResolver.resolveCaches(context);
         }
-        CacheManager cacheManager = ObjectUtils.getIfNull(CacheUtilsWraps.getCacheManager(beanFactory, context), super.getCacheManager());
+        CacheManager cacheManager = ObjectUtils.getIfNull(CacheResolveWraps.getCacheManager(beanFactory, context), super.getCacheManager());
         Assert.isInstanceOf(CaffeineCacheManager.class, cacheManager, "Cache manager must be an instanceof " + CaffeineCacheManager.class.getCanonicalName());
         // Prepare caches and configuration
         Collection<String> cacheNames = CacheExpiryDetectionUtils.detectCacheNames(context, beanFactory, detectNameResolver);

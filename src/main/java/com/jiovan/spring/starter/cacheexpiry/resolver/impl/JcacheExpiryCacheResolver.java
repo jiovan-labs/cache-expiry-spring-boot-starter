@@ -42,7 +42,7 @@ import org.springframework.cache.jcache.JCacheCacheManager;
 import org.springframework.util.Assert;
 import org.springframework.util.ClassUtils;
 import org.springframework.util.CollectionUtils;
-import com.jiovan.plexus.spring.toolkit.util.CacheUtilsWraps;
+import com.jiovan.plexus.spring.toolkit.util.CacheResolveWraps;
 import com.jiovan.spring.starter.cacheexpiry.resolver.ExpiryCacheResolver;
 import com.jiovan.spring.starter.cacheexpiry.util.CacheExpiryDetectionUtils;
 import lombok.Getter;
@@ -89,11 +89,11 @@ public class JcacheExpiryCacheResolver extends SimpleCacheResolver implements Be
     @SneakyThrows
     @SuppressWarnings("unchecked")
     public Collection<? extends Cache> resolveCaches(@Nonnull CacheOperationInvocationContext<?> context) {
-        CacheResolver cacheResolver = CacheUtilsWraps.getCacheResolver(beanFactory, context);
+        CacheResolver cacheResolver = CacheResolveWraps.getCacheResolver(beanFactory, context);
         if (cacheResolver != null && !ClassUtils.isAssignableValue(getClass(), cacheResolver)) {
             return cacheResolver.resolveCaches(context);
         }
-        CacheManager facadeCacheManager = ObjectUtils.getIfNull(CacheUtilsWraps.getCacheManager(beanFactory, context), super.getCacheManager());
+        CacheManager facadeCacheManager = ObjectUtils.getIfNull(CacheResolveWraps.getCacheManager(beanFactory, context), super.getCacheManager());
         Assert.isInstanceOf(JCacheCacheManager.class, facadeCacheManager, "Cache manager must be an instanceof " + JCacheCacheManager.class.getCanonicalName());
         javax.cache.CacheManager originCacheManager = ((JCacheCacheManager) facadeCacheManager).getCacheManager();
         Assert.notNull(originCacheManager, "Cache manager for '" + ClassUtils.getQualifiedMethodName(context.getMethod()) + "' must not be null");
